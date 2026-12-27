@@ -20,7 +20,7 @@ npm run newsletter -- preview 2026-12-29    # affiche le fil X et le texte Linke
 - Sinon, secrets `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET` : envoi direct du fil `social.x`, avec liens.
 - Aucun secret : essai à blanc.
 
-LinkedIn n'est jamais envoyé tout seul : ses conditions d'API (§3.1) interdisent d'automatiser la publication, y compris par un service tiers. Julien donne son accord pour chaque numéro, puis on lance le workflow à la main avec `network: linkedin`.
+LinkedIn n'est jamais envoyé tout seul : ses conditions d'API (§3.1) interdisent d'automatiser la publication, y compris par un service tiers. Julien donne son accord pour chaque numéro, puis on écrit la date de ce numéro dans `content/newsletter/linkedin-ok.txt` et on pousse sur `master`.
 
 Chaque envoi pose d'abord le tag `newsletter-<réseau>-AAAA-MM-JJ`. S'il existe déjà, rien ne part : un numéro ne peut pas être publié deux fois. Si l'issue d'un envoi est incertaine, le tag reste et le job échoue : il faut vérifier sur le réseau avant de supprimer le tag.
 

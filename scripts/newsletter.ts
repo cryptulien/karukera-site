@@ -1,4 +1,4 @@
-import { appendFileSync } from "node:fs";
+import { appendFileSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { issueUrl, linkedInText, xShortThread, xThread, type Issue } from "../lib/newsletter/issue.ts";
 import { allIssues } from "../lib/newsletter/store.ts";
@@ -62,6 +62,15 @@ function xKeys(): XKeys {
   };
 }
 
+/** Date du numéro que Julien a accepté de publier sur LinkedIn. */
+function approvedForLinkedIn() {
+  try {
+    return readFileSync("content/newsletter/linkedin-ok.txt", "utf8").trim();
+  } catch {
+    return null;
+  }
+}
+
 type Sender = () => Promise<string | null>;
 
 /** Prépare l'envoi : tout ce qui peut échouer sans risque passe avant la pose du tag. */
@@ -87,6 +96,9 @@ async function publish(issues: Issue[], network: Network) {
   const age = (Date.now() - Date.parse(`${issue.date}T00:00:00Z`)) / 86_400_000;
   if (age < 0 || age > MAX_AGE_DAYS)
     return report(`Le dernier numéro (${issue.date}) n'est pas de cette semaine : rien à envoyer.`);
+
+  if (network === "linkedin" && approvedForLinkedIn() !== issue.date)
+    return report(`Julien n'a pas encore donné son accord pour LinkedIn (${issue.date}) : rien à envoyer.`);
 
   const send = await sender(issue, network);
   if (!send) return report(`Aucun accès ou aucun texte pour ${network} : essai à blanc.\n${describe(issue)}`);

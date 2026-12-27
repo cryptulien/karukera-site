@@ -3,14 +3,8 @@ name: Newsletter
 on:
   push:
     branches: [master]
-    paths: ["content/newsletter/**.json"]
+    paths: ["content/newsletter/**.json", "content/newsletter/linkedin-ok.txt"]
   workflow_dispatch:
-    inputs:
-      network:
-        description: Réseau. LinkedIn seulement après l'accord de Julien pour ce numéro.
-        type: choice
-        options: [x, linkedin]
-        default: x
 
 permissions:
   contents: write # pose le tag qui empêche un double envoi
@@ -24,6 +18,10 @@ jobs:
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        network: [x, linkedin]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,7 +32,7 @@ jobs:
       - run: npm run newsletter -- "$NETWORK"
         env:
           GH_TOKEN: ${{ github.token }}
-          NETWORK: ${{ inputs.network || 'x' }}
+          NETWORK: ${{ matrix.network }}
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
