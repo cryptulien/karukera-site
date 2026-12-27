@@ -25,7 +25,8 @@ export interface Issue {
   excerpt: string;
   sections: Section[];
   sources: Source[];
-  social: { x: string[]; linkedin: string };
+  /** `x_court` : un ou deux posts sans lien, pour Upload-Post ; `x` : le fil avec liens, pour l'API X. */
+  social: { x: string[]; x_court?: string[]; linkedin: string };
 }
 
 export const NEWSLETTER_NAME = "Psykera";
@@ -37,6 +38,7 @@ const LINKEDIN_LIMIT = 3000;
 export const SITE_NOTICE =
   "Rédigé et publié automatiquement par IA, sans relecture humaine. Vérifie la source avant toute décision clinique.";
 const X_NOTICE = `${NEWSLETTER_NAME}, rédigé et publié par une IA.`;
+const X_SITE = "Sources et numéro complet sur Karukera.";
 const LINKEDIN_NOTICE = `${NEWSLETTER_NAME}, veille rédigée automatiquement par IA. Sources dans le numéro.`;
 
 export function issueUrl(date: string) {
@@ -76,6 +78,15 @@ export function xThread(issue: Issue) {
   return posts;
 }
 
+/** Version courte sans lien. Un saut de ligne simple garde la mention dans le même post : Upload-Post coupe aux paragraphes. */
+export function xShortThread(issue: Issue) {
+  const posts = issue.social.x_court?.map((t) => t.trim());
+  if (!posts) return null;
+  posts[0] = `${posts[0]}\n${X_NOTICE}`;
+  posts[posts.length - 1] = `${posts[posts.length - 1]}\n${X_SITE}`;
+  return posts;
+}
+
 export function linkedInText(issue: Issue) {
   return `${issue.social.linkedin.trim()}\n\n${issueUrl(issue.date)}\n\n${LINKEDIN_NOTICE}`;
 }
@@ -105,6 +116,22 @@ function isHttps(v: unknown) {
   } catch {
     return false;
   }
+}
+
+function shortProblems(issue: Issue): string[] {
+  const raw: unknown = issue.social.x_court;
+  if (!isTextList(raw) || raw.length > 2) return ["x_court : un ou deux posts"];
+  const out: string[] = [];
+  if (raw.some((t) => /\n/.test(t.trim()))) out.push("x_court : pas de saut de ligne");
+  if (raw.some((t) => /https?:|www\.|\b[a-z0-9-]+\.(com|org|net|fr|xyz|io|gov)\b/i.test(t)))
+    out.push("x_court : ni lien ni nom de domaine, Upload-Post les retire");
+  const posts = xShortThread(issue)!;
+  posts.forEach((t, i) => {
+    if (xLength(t) > X_LIMIT) out.push(`x_court ${i + 1} : ${xLength(t)} caractères, ${X_LIMIT} maximum`);
+  });
+  if (posts.length === 2 && xLength(posts.join("\n\n")) <= X_LIMIT)
+    out.push("x_court : deux posts trop courts seraient fusionnés, n'en écrire qu'un");
+  return out;
 }
 
 /** Liste des problèmes d'un numéro. Vide : le numéro peut partir. */
@@ -164,6 +191,7 @@ export function issueProblems(raw: unknown, fileDate: string): string[] {
     xThread(issue).forEach((t, i) => {
       if (xLength(t) > X_LIMIT) out.push(`post X ${i + 1} : ${xLength(t)} caractères, ${X_LIMIT} maximum`);
     });
+    if (social.x_court !== undefined) out.push(...shortProblems(issue));
     if (linkedInText(issue).length > LINKEDIN_LIMIT) out.push(`LinkedIn : ${LINKEDIN_LIMIT} caractères maximum`);
   }
   return out;

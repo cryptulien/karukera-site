@@ -5,6 +5,12 @@ on:
     branches: [master]
     paths: ["content/newsletter/**.json"]
   workflow_dispatch:
+    inputs:
+      network:
+        description: Réseau. LinkedIn seulement après l'accord de Julien pour ce numéro.
+        type: choice
+        options: [x, linkedin]
+        default: x
 
 permissions:
   contents: write # pose le tag qui empêche un double envoi
@@ -25,10 +31,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm run newsletter -- publish
+      - run: npm run newsletter -- "$NETWORK"
         env:
           GH_TOKEN: ${{ github.token }}
-          NEWSLETTER_PUBLISH: ${{ vars.NEWSLETTER_PUBLISH }}
+          NETWORK: ${{ inputs.network || 'x' }}
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}

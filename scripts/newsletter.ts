@@ -1,7 +1,8 @@
 import { appendFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { issueUrl, linkedInText, xThread, type Issue } from "../lib/newsletter/issue.ts";
+import { issueUrl, linkedInText, xShortThread, xThread, type Issue } from "../lib/newsletter/issue.ts";
 import { allIssues } from "../lib/newsletter/store.ts";
+import { findProfile, uploadText, UploadPostError, type Network } from "../lib/newsletter/upload-post.ts";
 import { postThread, XError, type XKeys } from "../lib/newsletter/x.ts";
 
 const MAX_AGE_DAYS = 3;
@@ -19,7 +20,8 @@ function report(text: string) {
 
 function describe(issue: Issue) {
   const x = xThread(issue).map((t, i) => `--- X ${i + 1}\n${t}`);
-  return [...x, "--- LinkedIn", linkedInText(issue)].join("\n");
+  const short = xShortThread(issue)?.map((t, i) => `--- X court ${i + 1}\n${t}`) ?? ["--- X court : absent"];
+  return [...x, ...short, "--- LinkedIn", linkedInText(issue)].join("\n");
 }
 
 /** `gh api` ; renvoie le code de sortie et la sortie, sans lever. */
@@ -60,34 +62,52 @@ function xKeys(): XKeys {
   };
 }
 
-async function publish(issues: Issue[]) {
+type Sender = () => Promise<string | null>;
+
+/** Prépare l'envoi : tout ce qui peut échouer sans risque passe avant la pose du tag. */
+async function sender(issue: Issue, network: Network): Promise<Sender | null> {
+  const apiKey = process.env.UPLOAD_POST_API_KEY;
+  if (apiKey) {
+    const text = network === "x" ? xShortThread(issue)?.join("\n\n") : linkedInText(issue);
+    if (!text) return null;
+    const user = await findProfile(network, { apiKey });
+    const post = { network, user, text, link: issueUrl(issue.date), key: `psykera-${network}-${issue.date}` };
+    return () => uploadText(post, { apiKey });
+  }
+  if (network === "x" && process.env.X_API_KEY) {
+    const keys = xKeys();
+    return async () => `https://x.com/i/status/${(await postThread(xThread(issue), keys))[0]}`;
+  }
+  return null;
+}
+
+async function publish(issues: Issue[], network: Network) {
   const issue = issues.find((i) => i.status === "published");
   if (!issue) return report("Aucun numéro publié : rien à envoyer.");
   const age = (Date.now() - Date.parse(`${issue.date}T00:00:00Z`)) / 86_400_000;
   if (age < 0 || age > MAX_AGE_DAYS)
     return report(`Le dernier numéro (${issue.date}) n'est pas de cette semaine : rien à envoyer.`);
-  if (process.env.NEWSLETTER_PUBLISH !== "on")
-    return report(`Essai à blanc, NEWSLETTER_PUBLISH n'est pas « on ».\n${describe(issue)}`);
 
-  const keys = xKeys();
+  const send = await sender(issue, network);
+  if (!send) return report(`Aucun accès ou aucun texte pour ${network} : essai à blanc.\n${describe(issue)}`);
   const repo = process.env.GITHUB_REPOSITORY || stop("GITHUB_REPOSITORY manquant");
   const sha = process.env.GITHUB_SHA || stop("GITHUB_SHA manquant");
   await waitOnline(issue);
 
-  const tag = `newsletter-x-${issue.date}`;
+  const tag = `newsletter-${network}-${issue.date}`;
   if (!claim(repo, sha, tag)) return report(`${tag} existe déjà : ce numéro est parti, rien à envoyer.`);
   try {
-    const ids = await postThread(xThread(issue), keys);
-    report(`Fil X en ligne : https://x.com/i/status/${ids[0]}`);
+    report(`En ligne sur ${network} : ${(await send()) ?? "adresse non rendue par le service"}`);
   } catch (e) {
-    if (e instanceof XError && e.rejected && e.posted.length === 0) {
+    const nothingSent =
+      (e instanceof XError && e.rejected && e.posted.length === 0) || (e instanceof UploadPostError && e.rejected);
+    if (nothingSent) {
       const freed = gh("-X", "DELETE", `repos/${repo}/git/refs/tags/${tag}`).ok;
-      stop(`Rien n'est parti sur X. ${freed ? "Le job peut être relancé." : `Supprime le tag ${tag} avant de relancer.`}\n${e.message}`);
+      stop(`Rien n'est parti sur ${network}. ${freed ? "Le job peut être relancé." : `Supprime le tag ${tag} avant de relancer.`}\n${String(e)}`);
     }
     const posted = e instanceof XError ? e.posted : [];
-    stop(`Fil X incomplet ou incertain, le tag ${tag} reste posé. Déjà en ligne : ${posted.join(", ") || "à vérifier"}\n${String(e)}`);
+    stop(`Envoi incomplet ou incertain sur ${network}, le tag ${tag} reste posé. Déjà en ligne : ${posted.join(", ") || "à vérifier"}\n${String(e)}`);
   }
-  report(`--- LinkedIn, à publier par Julien\n${linkedInText(issue)}`);
 }
 
 const issues = allIssues();
@@ -95,5 +115,5 @@ if (command === "check") console.log(`${issues.length} numéro(s) valide(s).`);
 else if (command === "preview") {
   const issue = issues.find((i) => i.date === wanted) ?? stop(`Numéro introuvable : ${wanted ?? "date manquante"}`);
   console.log(describe(issue));
-} else if (command === "publish") await publish(issues);
-else stop("Usage : npm run newsletter -- check | preview AAAA-MM-JJ | publish");
+} else if (command === "x" || command === "linkedin") await publish(issues, command);
+else stop("Usage : npm run newsletter -- check | preview AAAA-MM-JJ | x | linkedin");
