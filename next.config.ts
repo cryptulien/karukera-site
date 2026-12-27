@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/download": ["./private/**/*"],
+    "/api/newsletter/email": ["./content/newsletter/*.json"],
   },
   async redirects() {
     return [

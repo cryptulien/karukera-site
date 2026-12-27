@@ -23,3 +23,7 @@ npm run newsletter -- preview 2026-12-29    # affiche le fil X et le texte Linke
 LinkedIn n'est jamais envoyé tout seul : ses conditions d'API (§3.1) interdisent d'automatiser la publication, y compris par un service tiers. Julien donne son accord pour chaque numéro, puis on lance le workflow à la main avec `network: linkedin`.
 
 Chaque envoi pose d'abord le tag `newsletter-<réseau>-AAAA-MM-JJ`. S'il existe déjà, rien ne part : un numéro ne peut pas être publié deux fois. Si l'issue d'un envoi est incertaine, le tag reste et le job échoue : il faut vérifier sur le réseau avant de supprimer le tag.
+
+## E-mail
+
+`/api/newsletter/email` tourne toutes les 15 minutes par cron Vercel et envoie le numéro daté du jour à `NEWSLETTER_TO`, une seule fois, par Resend. Variables Vercel : `RESEND_API_KEY`, `NEWSLETTER_TO`, `CRON_SECRET`. L'adresse reste dans Vercel : ce dépôt est public.

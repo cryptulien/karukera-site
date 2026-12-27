@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { afterEach, describe, it } from "node:test";
 import { issueProblems, linkedInText, xLength, xShortThread, xThread, type Issue } from "../lib/newsletter/issue.ts";
 import { allIssues, visibleIssues } from "../lib/newsletter/store.ts";
+import { issueEmail, parisDate } from "../lib/newsletter/email.ts";
 import { findProfile, uploadText, UploadPostError } from "../lib/newsletter/upload-post.ts";
 import { oauthHeader, postThread, XError } from "../lib/newsletter/x.ts";
 
@@ -194,5 +195,27 @@ describe("Upload-Post client", () => {
     assert.equal(await users("x", [on]), "julien");
     await assert.rejects(users("linkedin", [on]), rejected(true));
     await assert.rejects(users("x", [on, { ...on, username: "autre" }]), rejected(true));
+  });
+});
+
+describe("email", () => {
+  it("escapes text, keeps bold, and carries the notice, link and preprint label", () => {
+    const issue = sample({
+      sections: [{ heading: "A < B", paragraphs: ["Un **fait** <b>"], sources: ["s1"] }],
+      sources: [{ ...sample().sources[0], preprint: true }],
+    });
+    const { subject, html, text } = issueEmail(issue);
+    assert.equal(subject, "Psykera : Titre");
+    assert.match(html, /A &lt; B[^]*<strong>fait<\/strong> &lt;b&gt;/);
+    for (const body of [html, text]) {
+      assert.match(body, /automatiquement par IA/);
+      assert.ok(body.includes(`/fr/newsletter/${DATE}`) && body.includes("https://example.org/a"));
+      assert.match(body, /prépublication/);
+    }
+  });
+
+  it("uses the date in Paris", () => {
+    assert.equal(parisDate(new Date("2026-12-28T23:30:00Z")), "2026-12-29");
+    assert.equal(parisDate(new Date("2026-07-06T21:30:00Z")), "2026-07-06");
   });
 });
