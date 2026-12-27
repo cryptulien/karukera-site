@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
 import type { Dict } from "@/dictionaries";
+import { visibleIssues } from "@/lib/newsletter/store";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 /**
@@ -52,6 +53,14 @@ export function Nav({
           >
             {dict.nav.carnet}
           </Link>
+          {locale === "fr" && visibleIssues().length > 0 && (
+            <Link
+              href="/fr/newsletter"
+              className="hidden sm:inline py-2 opacity-80 hover:opacity-100 transition-opacity"
+            >
+              Newsletter
+            </Link>
+          )}
           <span
             className={`h-3 w-px ${floating ? "bg-white/30" : "bg-sei-mist"}`}
             aria-hidden

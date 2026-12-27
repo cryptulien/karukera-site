@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // La newsletter n'existe qu'en français.
+        source: "/:locale(en|es)/newsletter/:path*",
+        destination: "/fr/newsletter/:path*",
+        permanent: false,
+      },
+      {
         source: "/:locale(fr|en|es)/agent",
         destination: "/:locale/agents",
         permanent: true,

@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { locales } from "@/lib/i18n";
 import { posts } from "@/lib/posts";
 import { GUIDES } from "@/lib/guides";
+import { issueUrl } from "@/lib/newsletter/issue";
+import { visibleIssues } from "@/lib/newsletter/store";
 import { SITE } from "@/lib/seo";
 
 const PATHS = [
@@ -65,6 +67,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       });
     }
+  }
+
+  const issues = visibleIssues();
+  if (issues.length > 0) {
+    entries.push({
+      url: `${SITE}/fr/newsletter`,
+      lastModified: new Date(issues[0].date),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    });
+  }
+  for (const issue of issues) {
+    entries.push({
+      url: issueUrl(issue.date),
+      lastModified: new Date(issue.date),
+      changeFrequency: "yearly",
+      priority: 0.5,
+    });
   }
 
   return entries;

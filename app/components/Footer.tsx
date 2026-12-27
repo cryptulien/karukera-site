@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
 import type { Dict } from "@/dictionaries";
+import { visibleIssues } from "@/lib/newsletter/store";
 
 export function Footer({
   locale,
@@ -40,6 +41,11 @@ export function Footer({
             >
               {dict.footer.carnet}
             </Link>
+            {locale === "fr" && visibleIssues().length > 0 && (
+              <Link href="/fr/newsletter" className="hover:text-sei-ink transition-colors">
+                Newsletter
+              </Link>
+            )}
             <a
               href="https://x.com/cryptulien"
               target="_blank"
