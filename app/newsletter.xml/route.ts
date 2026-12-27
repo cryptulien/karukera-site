@@ -1,4 +1,4 @@
-import { issueUrl } from "@/lib/newsletter/issue";
+import { NEWSLETTER_NAME, issueUrl } from "@/lib/newsletter/issue";
 import { visibleIssues } from "@/lib/newsletter/store";
 
 export const dynamic = "force-static";
@@ -18,7 +18,7 @@ export function GET() {
   );
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
-<title>Newsletter Karukera</title>
+<title>${NEWSLETTER_NAME}</title>
 <link>https://karukera.xyz/fr/newsletter</link>
 <description>Psychiatrie, pédopsychiatrie, périnatalité, neurosciences et IA en santé. Rédigée et publiée automatiquement par IA.</description>
 <language>fr</language>

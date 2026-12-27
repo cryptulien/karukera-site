@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { getDictionary } from "@/dictionaries";
-import { readingMinutes } from "@/lib/newsletter/issue";
+import { NEWSLETTER_NAME, readingMinutes } from "@/lib/newsletter/issue";
 import { visibleIssues } from "@/lib/newsletter/store";
 import { formatDate } from "@/lib/newsletter/format";
 import { SITE } from "@/lib/seo";
@@ -12,7 +12,7 @@ import { ogImage } from "@/lib/share";
 
 export const dynamicParams = false;
 
-const TITLE = "Newsletter psychiatrie et neurosciences — Karukera";
+const TITLE = `${NEWSLETTER_NAME}, la newsletter psychiatrie et neurosciences — Karukera`;
 const INTRO =
   "Chaque semaine, les avancées en psychiatrie, pédopsychiatrie, périnatalité, neurosciences et IA en santé. Cinq minutes de lecture, chaque information liée à sa source.";
 
@@ -46,7 +46,7 @@ export default function NewsletterIndex() {
       <main className="pt-16">
         <section className="max-w-3xl mx-auto px-6 sm:px-10 pt-20 sm:pt-28 pb-12">
           <h1 className="font-serif text-4xl sm:text-5xl text-sei-ink leading-tight">
-            Newsletter
+            {NEWSLETTER_NAME}
           </h1>
           <p className="mt-6 text-lg text-sei-sumi leading-relaxed">{INTRO}</p>
           <p className="mt-4 text-sm text-sei-sumi leading-relaxed">

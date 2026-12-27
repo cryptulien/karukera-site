@@ -50,11 +50,11 @@ describe("issueProblems", () => {
 describe("social texts", () => {
   it("puts the AI notice first and the link last, also in a single post", () => {
     const [first, last] = xThread(sample());
-    assert.match(first, /automatiquement par IA/);
+    assert.match(first, /Psykera, rédigé et publié par une IA/);
     assert.ok(last.endsWith(`/fr/newsletter/${DATE}`));
     const one = xThread(sample({ social: { x: ["Seul"], linkedin: "l" } }));
     assert.equal(one.length, 1);
-    assert.match(one[0], /par IA[^]*newsletter/);
+    assert.match(one[0], /par une IA[^]*newsletter/);
     assert.match(linkedInText(sample()), /automatiquement par IA/);
   });
 

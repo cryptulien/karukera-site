@@ -28,6 +28,7 @@ export interface Issue {
   social: { x: string[]; linkedin: string };
 }
 
+export const NEWSLETTER_NAME = "Psykera";
 export const MAX_WORDS = 1200;
 export const X_LIMIT = 280;
 const X_URL_LENGTH = 23;
@@ -35,8 +36,8 @@ const LINKEDIN_LIMIT = 3000;
 
 export const SITE_NOTICE =
   "Rédigé et publié automatiquement par IA, sans relecture humaine. Vérifie la source avant toute décision clinique.";
-const X_NOTICE = "Rédigé et publié automatiquement par IA.";
-const LINKEDIN_NOTICE = "Veille rédigée automatiquement par IA. Sources dans le numéro.";
+const X_NOTICE = `${NEWSLETTER_NAME}, rédigé et publié par une IA.`;
+const LINKEDIN_NOTICE = `${NEWSLETTER_NAME}, veille rédigée automatiquement par IA. Sources dans le numéro.`;
 
 export function issueUrl(date: string) {
   return `https://karukera.xyz/fr/newsletter/${date}`;

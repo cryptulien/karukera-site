@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Nav } from "../../../components/Nav";
 import { Footer } from "../../../components/Footer";
 import { getDictionary } from "@/dictionaries";
-import { SITE_NOTICE, issueUrl, readingMinutes } from "@/lib/newsletter/issue";
+import { NEWSLETTER_NAME, SITE_NOTICE, issueUrl, readingMinutes } from "@/lib/newsletter/issue";
 import { visibleIssues } from "@/lib/newsletter/store";
 import { formatDate } from "@/lib/newsletter/format";
 import { ogImage } from "@/lib/share";
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const issue = await findIssue(params);
   if (!issue) return { title: "Karukera" };
   return {
-    title: `${issue.title} — Karukera`,
+    title: `${issue.title} — ${NEWSLETTER_NAME}`,
     description: issue.excerpt,
     alternates: { canonical: issueUrl(issue.date) },
     openGraph: {
@@ -73,7 +73,7 @@ export default async function IssuePage({ params }: Props) {
 
           <header className="mt-10">
             <p className="text-sm text-sei-sumi">
-              Numéro {issue.number}, <time dateTime={issue.date}>{formatDate(issue.date)}</time>,{" "}
+              {NEWSLETTER_NAME}, numéro {issue.number}, <time dateTime={issue.date}>{formatDate(issue.date)}</time>,{" "}
               {readingMinutes(issue)} min
               {issue.status === "draft" ? ", brouillon" : ""}
             </p>
