@@ -124,7 +124,7 @@ export default async function IssuePage({ params }: Props) {
                     rel="noopener noreferrer"
                     className="text-sei-ink underline decoration-sei-mist underline-offset-4 hover:decoration-sei-vermilion"
                   >
-                    {s.title}
+                    {s.title.replace(/\.$/, "")}
                   </a>
                   . {s.publisher}, {s.year}
                   {s.preprint ? ". Prépublication, non relue par des pairs" : ""}.
