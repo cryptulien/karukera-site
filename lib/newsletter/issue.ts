@@ -1,4 +1,4 @@
-/** Format d'un numéro, règles de contrôle et textes dérivés. Sans dépendance : partagé par le site et le script. */
+/** Format d'un numéro, règles de contrôle et textes communs. Sans dépendance : partagé par le site et le script. */
 
 export interface Source {
   id: string;
@@ -25,21 +25,13 @@ export interface Issue {
   excerpt: string;
   sections: Section[];
   sources: Source[];
-  /** `x_court` : un ou deux posts sans lien, pour Upload-Post ; `x` : le fil avec liens, pour l'API X. */
-  social: { x: string[]; x_court?: string[]; linkedin: string };
 }
 
 export const NEWSLETTER_NAME = "Psykera";
 export const MAX_WORDS = 1200;
-export const X_LIMIT = 280;
-const X_URL_LENGTH = 23;
-const LINKEDIN_LIMIT = 3000;
 
 export const SITE_NOTICE =
   "Rédigé et publié automatiquement par IA, sans relecture humaine. Vérifie la source avant toute décision clinique.";
-const X_NOTICE = `${NEWSLETTER_NAME}, rédigé et publié par une IA.`;
-const X_SITE = "Sources et numéro complet sur Karukera.";
-const LINKEDIN_NOTICE = `${NEWSLETTER_NAME}, veille rédigée automatiquement par IA. Sources dans le numéro.`;
 
 export function issueUrl(date: string) {
   return `https://karukera.xyz/fr/newsletter/${date}`;
@@ -55,40 +47,6 @@ export function countWords(issue: Issue) {
 
 export function readingMinutes(issue: Issue) {
   return Math.max(1, Math.round(countWords(issue) / 230));
-}
-
-/** Longueur au sens de X : une URL compte 23, un caractère hors plages latines et ponctuation compte 2. */
-export function xLength(text: string) {
-  const urls = text.match(/https?:\/\/\S+/g) ?? [];
-  let length = urls.length * X_URL_LENGTH;
-  for (const char of text.replace(/https?:\/\/\S+/g, "").normalize("NFC")) {
-    const c = char.codePointAt(0)!;
-    const light =
-      c <= 4351 || (c >= 8192 && c <= 8205) || (c >= 8208 && c <= 8223) || (c >= 8242 && c <= 8247);
-    length += light ? 1 : 2;
-  }
-  return length;
-}
-
-/** La mention IA va dans le premier post, le seul que tout le monde voit ; le lien va dans le dernier. */
-export function xThread(issue: Issue) {
-  const posts = issue.social.x.map((t) => t.trim());
-  posts[0] = `${posts[0]}\n\n${X_NOTICE}`;
-  posts[posts.length - 1] = `${posts[posts.length - 1]}\n\n${issueUrl(issue.date)}`;
-  return posts;
-}
-
-/** Version courte sans lien. Un saut de ligne simple garde la mention dans le même post : Upload-Post coupe aux paragraphes. */
-export function xShortThread(issue: Issue) {
-  const posts = issue.social.x_court?.map((t) => t.trim());
-  if (!posts) return null;
-  posts[0] = `${posts[0]}\n${X_NOTICE}`;
-  posts[posts.length - 1] = `${posts[posts.length - 1]}\n${X_SITE}`;
-  return posts;
-}
-
-export function linkedInText(issue: Issue) {
-  return `${issue.social.linkedin.trim()}\n\n${issueUrl(issue.date)}\n\n${LINKEDIN_NOTICE}`;
 }
 
 function isRecord(v: unknown): v is Record<string, unknown> {
@@ -116,22 +74,6 @@ function isHttps(v: unknown) {
   } catch {
     return false;
   }
-}
-
-function shortProblems(issue: Issue): string[] {
-  const raw: unknown = issue.social.x_court;
-  if (!isTextList(raw) || raw.length > 2) return ["x_court : un ou deux posts"];
-  const out: string[] = [];
-  if (raw.some((t) => /\n/.test(t.trim()))) out.push("x_court : pas de saut de ligne");
-  if (raw.some((t) => /https?:|www\.|\b[a-z0-9-]+\.(com|org|net|fr|xyz|io|gov)\b/i.test(t)))
-    out.push("x_court : ni lien ni nom de domaine, Upload-Post les retire");
-  const posts = xShortThread(issue)!;
-  posts.forEach((t, i) => {
-    if (xLength(t) > X_LIMIT) out.push(`x_court ${i + 1} : ${xLength(t)} caractères, ${X_LIMIT} maximum`);
-  });
-  if (posts.length === 2 && xLength(posts.join("\n\n")) <= X_LIMIT)
-    out.push("x_court : deux posts trop courts seraient fusionnés, n'en écrire qu'un");
-  return out;
 }
 
 /** Liste des problèmes d'un numéro. Vide : le numéro peut partir. */
@@ -181,18 +123,6 @@ export function issueProblems(raw: unknown, fileDate: string): string[] {
   if (sectionsOk) {
     const words = countWords(raw as unknown as Issue);
     if (words > MAX_WORDS) out.push(`${words} mots, ${MAX_WORDS} maximum`);
-  }
-
-  const social = raw.social;
-  if (!isRecord(social) || !isTextList(social.x) || !isText(social.linkedin))
-    out.push("social : x (liste de posts) et linkedin requis");
-  else if (isRealDate(raw.date)) {
-    const issue = raw as unknown as Issue;
-    xThread(issue).forEach((t, i) => {
-      if (xLength(t) > X_LIMIT) out.push(`post X ${i + 1} : ${xLength(t)} caractères, ${X_LIMIT} maximum`);
-    });
-    if (social.x_court !== undefined) out.push(...shortProblems(issue));
-    if (linkedInText(issue).length > LINKEDIN_LIMIT) out.push(`LinkedIn : ${LINKEDIN_LIMIT} caractères maximum`);
   }
   return out;
 }

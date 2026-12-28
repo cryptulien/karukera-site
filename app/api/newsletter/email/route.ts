@@ -12,7 +12,8 @@ export async function GET(req: Request) {
   if (!CRON_SECRET || req.headers.get("authorization") !== `Bearer ${CRON_SECRET}`)
     return new Response("Unauthorized", { status: 401 });
 
-  const issue = allIssues().find((i) => i.status === "published" && i.date === parisDate());
+  // Le numéro 0 est déjà parti par e-mail le 28 décembre 2026, la veille de sa mise en ligne.
+  const issue = allIssues().find((i) => i.number > 0 && i.status === "published" && i.date === parisDate());
   if (!issue) return Response.json({ sent: false, reason: "aucun numéro aujourd'hui" });
   if (!RESEND_API_KEY || !NEWSLETTER_TO) {
     console.error("newsletter email: RESEND_API_KEY ou NEWSLETTER_TO manquant");
