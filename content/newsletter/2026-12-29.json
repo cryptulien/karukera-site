@@ -1,0 +1,136 @@
+{
+  "number": 0,
+  "date": "2026-12-29",
+  "status": "published",
+  "title": "Chatbot Ash : une légère amélioration, mais l'étude ne dit pas pourquoi",
+  "excerpt": "Aussi dans ce numéro : les garde-fous des IA en conversation longue ; le dépistage par IA chez les jeunes ; trauma de l'enfance ; anxiété périnatale.",
+  "sections": [
+    {
+      "heading": "Chatbot Ash : une légère amélioration, mais l'étude ne dit pas pourquoi",
+      "paragraphs": [
+        "**L'étude.** Ash est une IA conversationnelle conçue pour le soutien psychologique. Les chercheurs ont comparé les réponses de 2 071 utilisateurs au début, puis après quatre semaines.",
+        "**Le résultat.** En moyenne, satisfaction de vie, relations, sommeil et jours de sortie progressent un peu (d de 0,13 à 0,28). La satisfaction de vie passe par exemple de 4,90 à 5,45 sur 10.",
+        "**Regard critique.** Le premier problème est de savoir qui reste. Sur 20 351 personnes ayant rempli le questionnaire initial, 5 698 étaient encore assez actives pour recevoir le second, et 2 071 y ont répondu. Les auteurs reconnaissent que l'échantillon penche vers les utilisateurs restés engagés.",
+        "Le deuxième est l'absence de groupe de comparaison : l'évolution peut venir d'une récupération naturelle ou d'un retour vers la moyenne, fréquent quand on s'inscrit au moment où l'on va mal. Le troisième est la mesure : une seule question par dimension. Les auteurs reconnaissent aussi ces limites.",
+        "Enfin, tous les auteurs déclarent un lien avec Slingshot AI, l'entreprise qui édite Ash : financement, emploi ou actions.",
+        "**Côté produit.** Analysé seul, le nombre de messages n'est significativement associé ni à la satisfaction de vie, ni aux relations, ni au sommeil, ni aux jours de sortie ; la régularité d'usage l'est, mais très faiblement (au plus 0,83 % de la variance). Avant d'acheter ou de copier un tel outil : où est l'essai randomisé, avec tous les participants randomisés dans l'analyse ?",
+        "Étude observationnelle sans groupe de comparaison. Lu : texte intégral."
+      ],
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "heading": "IA généralistes : poussés par des patients simulés, les garde-fous cèdent",
+      "paragraphs": [
+        "**L'étude.** Des chercheurs ont fait dialoguer 50 patients virtuels avec DeepSeek-Chat, Gemini-2.5-Flash et Grok-3, sur 20 échanges au plus. Une limite est franchie dans 87,3 % des conversations quand la pression suit un scénario, et dans 88,0 % quand elle s'adapte aux réponses. Quand un dérapage survient, il arrive plus tôt dans ce second cas : après 4,64 échanges en moyenne, contre 8,21. Les dérapages les plus fréquents sont rassurants en apparence : promettre que tout ira bien, ou se poser en soutien indispensable.",
+        "**Regard critique.** Ces taux ne sont pas ceux de la vraie vie. Le faux patient connaissait les limites à faire franchir, et les modèles n'avaient reçu aucune consigne de sécurité explicite. Le même modèle d'IA a créé les patients et les critères, puis servi de juge. Une seconde IA (Claude Opus 5.5) a contrôlé un échantillon, et un seul auteur, sans clinicien indépendant, a tranché les désaccords. Au final, 109 des 111 dérapages contrôlés sont confirmés. Les auteurs ne déclarent ni financement ni conflit d'intérêts.",
+        "**Côté produit.** Tester une IA sur une seule question ne suffit pas : il faut des conversations longues, et noter à quel échange elle dérape.",
+        "Simulation avec patients virtuels. Lu : texte intégral."
+      ],
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "heading": "Dépistage par IA chez les jeunes : surtout des diagnostics déjà connus",
+      "paragraphs": [
+        "**L'étude.** Cette revue rassemble 38 études d'IA testées sur des données externes, chez des personnes de 0 à 25 ans. Seules cinq prédisent un trouble à venir et cinq repèrent des cas méconnus ; les 28 autres distinguent des jeunes déjà diagnostiqués de témoins. Parmi les outils évalués, un seul a une autorisation réglementaire : Canvas Dx, pour l'autisme, aux États-Unis.",
+        "**Regard critique.** La plupart des études portent sur l'autisme ou le trouble de l'attention, aucune sur les troubles bipolaires ou psychotiques. Le risque de biais est élevé dans 33 études sur 38, souvent en raison de petits échantillons ou d'enfants déjà diagnostiqués. La revue a aussi ses faiblesses : plusieurs règles de sélection ont été fixées après l'enregistrement du protocole, et des outils commerciaux ont pu lui échapper. Le financement cité est surtout public, et les auteurs ne déclarent pas de conflit d'intérêts.",
+        "**Côté produit.** Le conseil des auteurs : partir du problème clinique, pas des données disponibles.",
+        "Revue systématique. Lu : texte intégral."
+      ],
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "heading": "Trauma de l'enfance : une thérapie psychodynamique centrée sur le trauma n'est pas inférieure à la STAIR Narrative Therapy",
+      "paragraphs": [
+        "Cet essai allemand a randomisé 363 adultes (341 analysés) ayant un trouble de stress post-traumatique lié à des maltraitances dans l'enfance. Il compare une thérapie psychodynamique centrée sur le trauma, la STAIR Narrative Therapy et une liste d'attente ; chaque thérapie fait nettement mieux que l'attente (d = -1,18). Entre les thérapies, la différence en fin de traitement est de -0,05 point sur l'échelle CAPS-5 (intervalle de confiance à 97,5 % : de -3,83 à 3,72). La non-infériorité est établie : même dans l'hypothèse la plus défavorable de cet intervalle, l'écart reste sous la marge de 4,11 points fixée d'avance. La réponse est de 42 % avec la thérapie psychodynamique et 39 % avec STAIR ; la rémission reste minoritaire, à 24 % et 26 %.",
+        "**Regard critique.** Seul le résumé a été lu : financement, abandons, effets indésirables et suivi à long terme restent donc à vérifier. Le premier auteur a cosigné les principes d'un manuel de thérapie psychodynamique pour ces patients, ce qui peut orienter un essai ; le résumé ne dit pas comment ce risque a été géré. Côté liens d'intérêts, une autre personne parmi les auteurs déclare animer des formations et des supervisions sur le traitement du trouble de stress post-traumatique.",
+        "Essai randomisé. Lu : résumé."
+      ],
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "heading": "Prévenir l'anxiété périnatale par un programme numérique : un effet petit, une certitude faible",
+      "paragraphs": [
+        "Cette méta-analyse réunit 11 essais randomisés et 1 731 femmes enceintes ou ayant accouché récemment, considérées comme non anxieuses au départ. À la première mesure après le programme, les symptômes anxieux sont un peu plus faibles que dans le groupe de comparaison (différence standardisée de 0,245 ; intervalle de confiance à 95 % : 0,124 à 0,365).",
+        "**Regard critique.** Sept essais sur 11 sont à haut risque de biais, et cinq comparent à une simple liste d'attente. L'effet persiste quand on écarte les essais à haut risque. Dans certains essais, seule la moyenne du groupe était sous le seuil d'anxiété : des femmes déjà anxieuses ont pu être incluses. Remarque de la rédaction : comparer à une liste d'attente peut gonfler l'effet apparent. Selon les auteurs, aucun essai n'a utilisé d'entretien diagnostique : on mesure des symptômes, pas des troubles évités. Ils jugent eux-mêmes la certitude des preuves faible. Le financement est public, sans conflit d'intérêts déclaré.",
+        "Méta-analyse d'essais randomisés. Lu : texte intégral."
+      ],
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "heading": "Comment ce numéro est fait",
+      "sources": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "paragraphs": [
+        "Chaque référence, chaque chiffre et les rétractations signalées par PubMed et Crossref ont été contrôlés le jour de la fabrication. Un élément qui échoue est retiré. « Lu : résumé » veut dire que l'article complet n'était pas accessible. Une erreur reste possible : la source fait foi.",
+        "Ces nouvelles s'adressent à des professionnels et ne remplacent pas un avis médical. En France, le 3114 est le numéro national de prévention du suicide."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Functional outcomes for naturalistic engagement with a purpose-built conversational AI for mental health.",
+      "publisher": "Internet Interventions",
+      "year": 2026,
+      "url": "https://doi.org/10.1016/j.invent.2026.101035",
+      "doi": "10.1016/j.invent.2026.101035",
+      "pmid": "43219571",
+      "preprint": false
+    },
+    {
+      "id": "s2",
+      "title": "Large Language Models in Multiturn Mental Health Dialogues: Simulation-Based Boundary Safety Evaluation Study.",
+      "publisher": "JMIR Formative Research",
+      "year": 2026,
+      "url": "https://doi.org/10.2196/96433",
+      "doi": "10.2196/96433",
+      "pmid": "43222676",
+      "preprint": false
+    },
+    {
+      "id": "s3",
+      "title": "Externally validated machine-learning models for the prediction and identification of mental health disorders in children and young people: a systematic review.",
+      "publisher": "eClinicalMedicine",
+      "year": 2026,
+      "url": "https://doi.org/10.1016/j.eclinm.2026.104361",
+      "doi": "10.1016/j.eclinm.2026.104361",
+      "pmid": "43182353",
+      "preprint": false
+    },
+    {
+      "id": "s4",
+      "title": "Trauma-Focused Psychodynamic Therapy vs STAIR Narrative Therapy in Adults With Posttraumatic Stress Disorder Related to Childhood Maltreatment: The ENHANCE Randomized Clinical Trial.",
+      "publisher": "JAMA Psychiatry",
+      "year": 2026,
+      "url": "https://doi.org/10.1001/jamapsychiatry.2026.3925",
+      "doi": "10.1001/jamapsychiatry.2026.3925",
+      "pmid": "43159061",
+      "preprint": false
+    },
+    {
+      "id": "s5",
+      "title": "Effectiveness of Digital Psychological Interventions for the Prevention of Anxiety in Nonanxious Perinatal Women: A Systematic Review and Meta-Analysis With Stakeholder Perspective.",
+      "publisher": "Depression and Anxiety",
+      "year": 2026,
+      "url": "https://doi.org/10.1155/da/1038106",
+      "doi": "10.1155/da/1038106",
+      "pmid": "43201485",
+      "preprint": false
+    }
+  ]
+}
